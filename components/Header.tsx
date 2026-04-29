@@ -30,6 +30,7 @@ export default function Header() {
     { href: "/logistics", label: "Поставки", protected: true },
     { href: "/analytics", label: "Аналитика", protected: true },
     { href: "/import", label: "Импорт", protected: true },
+    { href: "/aiConclusion", label: "ИИ анализ", protected: true },
   ];
 
   const visibleNavItems = isLoggedIn ? navItems : [];
