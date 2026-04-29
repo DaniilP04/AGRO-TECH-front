@@ -4,6 +4,7 @@ import { useState } from "react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import { Menu, X } from "lucide-react";
 
 import { Link, Button, Avatar } from "@heroui/react";
 
@@ -14,7 +15,6 @@ import {
   NavbarItem,
   NavbarMenu,
   NavbarMenuItem,
-  NavbarMenuToggle,
 } from "@heroui/navbar";
 
 export default function Header() {
@@ -29,8 +29,8 @@ export default function Header() {
     { href: "/", label: "Карта" },
     { href: "/logistics", label: "Поставки", protected: true },
     { href: "/analytics", label: "Аналитика", protected: true },
-    { href: "/import", label: "Импорт", protected: true },
     { href: "/aiConclusion", label: "ИИ анализ", protected: true },
+    { href: "/import", label: "Импорт", protected: true },
   ];
 
   const visibleNavItems = isLoggedIn ? navItems : [];
@@ -44,11 +44,31 @@ export default function Header() {
       height="90px"
       isMenuOpen={isMenuOpen}
       onMenuOpenChange={setIsMenuOpen}
-      className="bg-[#eeeded]/90 backdrop-blur-md shadow-sm"
+      className="sticky top-0 z-50 bg-[#eeeded]/90 backdrop-blur-md shadow-sm"
     >
       {/* Левая часть: бургер + логотип */}
       <NavbarContent justify="start">
-        {isLoggedIn && <NavbarMenuToggle className="sm:hidden text-black" />}
+        {isLoggedIn && (
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Закрыть меню" : "Открыть меню"}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="
+              sm:hidden
+              inline-flex
+              h-10
+              w-10
+              items-center
+              justify-center
+              rounded-full
+              text-[#17452d]
+              transition-all
+              hover:bg-[#d9e1dc]
+            "
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        )}
 
         <NavbarBrand>
           <NextLink href="/" className="flex items-center">
@@ -119,14 +139,14 @@ export default function Header() {
 
       {/* Мобильное меню только для авторизованного */}
       {isLoggedIn && (
-        <NavbarMenu className="pt-8 bg-white/95 backdrop-blur-md">
+        <NavbarMenu className="items-start pt-8 bg-white/95 backdrop-blur-md">
           {visibleNavItems.map((item) => (
             <NavbarMenuItem key={item.href} isActive={isActive(item.href)}>
               <Link
                 as={NextLink}
                 href={item.href}
                 color={isActive(item.href) ? "primary" : "foreground"}
-                className={`w-full px-4 py-3 rounded-2xl text-lg font-medium ${
+                className={`w-fit px-4 py-3 rounded-2xl text-lg font-medium ${
                   isActive(item.href)
                     ? "bg-primary/10 text-primary"
                     : "text-black hover:bg-black/5"
@@ -139,18 +159,25 @@ export default function Header() {
           ))}
 
           <NavbarMenuItem>
-            <Button
-              color="danger"
-              variant="flat"
-              radius="full"
-              className="w-full font-semibold"
-              onPress={() => {
+            <button
+              type="button"
+              onClick={() => {
                 setIsMenuOpen(false);
                 signOut({ callbackUrl: "/" });
               }}
+              className="
+                px-4
+                py-3
+                text-left
+                text-lg
+                font-medium
+                text-black
+                transition-all
+                hover:text-[#17452d]
+              "
             >
               Выйти
-            </Button>
+            </button>
           </NavbarMenuItem>
         </NavbarMenu>
       )}
