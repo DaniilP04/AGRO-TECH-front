@@ -88,7 +88,7 @@ export default function AnalyticsPage() {
       ) : (
         <>
           {/* Карточки KPI */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <div className="card bg-white p-5 flex flex-col">
               <span className="text-foreground/60 text-sm">Всего полей</span>
               <span className="text-3xl font-bold text-primary mt-1">
@@ -121,7 +121,7 @@ export default function AnalyticsPage() {
                 {data.avgYield} ц/га
               </span>
             </div>
-            <div className="card bg-white p-5 flex flex-col">
+            {/* <div className="card bg-white p-5 flex flex-col">
               <span className="text-foreground/60 text-sm flex items-center gap-1">
                 <AlertTriangle size={14} /> Аномалии
               </span>
@@ -131,7 +131,7 @@ export default function AnalyticsPage() {
               <span className="text-xs text-foreground/50 mt-2">
                 требуют проверки
               </span>
-            </div>
+            </div> */}
           </div>
 
           {/* Погода и тренд */}
